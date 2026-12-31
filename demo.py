@@ -61,7 +61,39 @@ def save_data(data):
 
   except OSError:
     print("An operating-system error occurred.")
-
+    
+def register():
+  while True:
+    name = input("Enter your Full Name: ").strip()
+    letter =  name.replace(" ",  "").replace("-", "").replace("'", "")
+    if not letter.isalpha():
+      print("Name must contain letters")
+    else:
+      print(f"Welcome {name}!!")
+      break
+  while True:
+    pass_word = input("Enter your password: ")
+    if len(pass_word) < 8:
+      print("Password should contain at least 8 characters")
+      
+    else:
+      pass_word2 = input("Re-enter password: ")
+      
+      if pass_word == pass_word2:
+        print("Password confirmed")
+        break
+      else:
+        print("Passwords do not match")
+        
+  while True:
+    pin = input("Enter your pin: ").isdigit()
+    pin = pin.strip()
+    if pin.isdigit():
+      if len(pin) != 4:
+        print("Pin must contain 4 digits")
+      else:
+        pin_2 = input
+        
 def greet():
   print("===============================")
   print(f"Welcome to {BANK_NAME}")
@@ -81,12 +113,13 @@ def main():
 
       match choice:
         case 1:
-          print("Create Account")
+          register()
         case 2:
           print("Login")
         case 3:
           print("About")
         case 9:
+      
           print(f"Thank you for using {BANK_NAME}")
           sys.exit()
         case _:

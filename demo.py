@@ -86,13 +86,18 @@ def register():
         print("Passwords do not match")
         
   while True:
-    pin = input("Enter your pin: ").isdigit()
-    pin = pin.strip()
-    if pin.isdigit():
-      if len(pin) != 4:
-        print("Pin must contain 4 digits")
+    pin = input("Enter your pin: ").strip()
+    if not pin.isdigit():
+      print("Pin must be digits")
+    elif len(pin) != 4:
+      print("Pin must contain 4 digits")
+    else:
+      pin_2 = input("Re-enter your pin: ").strip()
+      if pin_2 != pin:
+        print("Pins do not match")
       else:
-        pin_2 = input
+        print("Pin confirmed")
+        break
         
 def greet():
   print("===============================")

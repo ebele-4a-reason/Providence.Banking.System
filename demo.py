@@ -62,6 +62,12 @@ def save_data(data):
   except OSError:
     print("An operating-system error occurred.")
     
+def hash_secret(secret, salt):
+  code = hashlib.pbkdf2_hmac(
+    "sha256", secret.encode(), salt.encode(), 600_000
+  ).hex()
+  return code
+  
 def register():
   while True:
     name = input("Enter your Full Name: ").strip()
@@ -99,6 +105,17 @@ def register():
         print("Pin confirmed")
         break
         
+  password_salt = secrets.token_hex(16)
+  pin_salt = secrets.token_hex(16)
+  pin_hash = hash_secret(pin, pin_salt)
+  password_hash = hash_secret(pass_word, password_salt)
+
+  data = load_data()
+  
+  acct_numb = str(random.randint(1_000_000_000, 9_999_999_999))
+  while acct_numb in data:
+    acct_numb = str(random.randint(1_000_000_000, 9_999_999_999))
+  
 def greet():
   print("===============================")
   print(f"Welcome to {BANK_NAME}")
